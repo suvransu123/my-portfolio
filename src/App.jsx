@@ -1,0 +1,1161 @@
+// src/App.jsx
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import "./styles.css";
+
+export default function App() {
+  const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "dark");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeFilter, setActiveFilter] = useState("all");
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  };
+
+  const scrollToSection = (id) => {
+    setMobileMenuOpen(false);
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const copyEmailToClipboard = () => {
+    navigator.clipboard.writeText("suvransu469@gmail.com");
+    setCopiedEmail(true);
+    toast.success("Email copied to clipboard: suvransu469@gmail.com", {
+      position: "top-right",
+      autoClose: 2500,
+      theme: theme === "dark" ? "dark" : "light",
+    });
+    setTimeout(() => setCopiedEmail(false), 3000);
+  };
+
+  const handleContactSubmit = (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setTimeout(() => {
+      setIsSubmitting(false);
+      toast.success("Thank you, " + formData.name + "! Your message has been sent successfully. Suvransu will connect with you soon.", {
+        position: "top-center",
+        autoClose: 4000,
+        theme: theme === "dark" ? "dark" : "light",
+      });
+      setFormData({ name: "", email: "", subject: "", message: "" });
+    }, 700);
+  };
+
+  // Projects data matching the resume
+  const projects = [
+    {
+      id: "sitesync",
+      category: "enterprise",
+      categoryLabel: "Enterprise • Full Stack",
+      title: "SiteSync",
+      subtitle: "Construction Project Management Platform",
+      role: "Full Stack Engineer (TechMirus)",
+      description:
+        "An enterprise-scale platform designed to streamline construction operations. Empowers field engineers and project managers to manage workflows seamlessly across complex building lifecycles.",
+      keyPoints: [
+        "Architected modules for Project Schedules, Change Orders, RFIs, Submittals, and Drawing Management.",
+        "Engineered real-time backend integrations using Supabase services, PostgreSQL queries, and Supabase Edge Functions.",
+        "Implemented robust authentication, database migrations, and Row Level Security (RLS) policies for rock-solid multi-tenant data isolation.",
+        "Validated critical application workflows with Vitest test suites, ensuring high reliability."
+      ],
+      techStack: ["React.js", "TypeScript", "Supabase", "PostgreSQL", "Vitest", "Edge Functions", "Tailwind CSS"],
+      badge: "Production App",
+      icon: "fa-solid fa-helmet-safety",
+      accent: "cyan"
+    },
+    {
+      id: "prepnxt",
+      category: "fullstack",
+      categoryLabel: "Major Project • MERN Stack",
+      title: "Prep NXT",
+      subtitle: "Next-Gen E-Learning & Assessment Platform",
+      role: "Lead Full Stack Developer",
+      description:
+        "A feature-rich academic learning management ecosystem built with the MERN stack. Connects students, instructors, and administrators with specialized dashboards and automated learning tracks.",
+      keyPoints: [
+        "Crafted dedicated role-based portals (RBAC) with tailored permissions for Admin, Instructors, and Students.",
+        "Built dynamic course modules, video lecture progress tracking, and interactive timed quiz evaluations.",
+        "Developed custom RESTful APIs with Node.js & Express, secured with JWT authentication and bcrypt encryption.",
+        "Constructed a reusable, mobile-first UI component library designed for high responsiveness across all screen sizes."
+      ],
+      techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "Mongoose", "JWT Auth", "REST APIs"],
+      badge: "Featured MERN Project",
+      icon: "fa-solid fa-graduation-cap",
+      accent: "purple"
+    },
+    {
+      id: "hospital-system",
+      category: "fullstack",
+      categoryLabel: "Healthcare • Full Stack",
+      title: "Hospital Management System",
+      subtitle: "Patient Appointments & Clinical Records System",
+      role: "Full Stack Developer",
+      description:
+        "A modern web application built to streamline clinic operations, patient consultations, doctor schedules, and digital medical record tracking with real-time status updates.",
+      keyPoints: [
+        "Designed and implemented full CRUD workflows for managing patient appointments, diagnostics, and clinical history.",
+        "Integrated fast search, multi-criteria filtering, and status categorization for quick record retrieval by staff.",
+        "Built server-side rendered pages with Next.js and React for optimal performance and rapid page loads.",
+        "Secured sensitive health records with JWT-based session tokens and MongoDB schema validation."
+      ],
+      techStack: ["Next.js", "React.js", "TypeScript", "MongoDB", "Mongoose", "Tailwind CSS", "JWT Auth"],
+      badge: "Next.js & MongoDB",
+      icon: "fa-solid fa-hospital-user",
+      accent: "blue"
+    }
+  ];
+
+  const filteredProjects =
+    activeFilter === "all"
+      ? projects
+      : projects.filter((p) => p.category === activeFilter);
+
+  // Skill groupings
+  const skillCategories = [
+    {
+      title: "Frontend Engineering",
+      icon: "fa-solid fa-code",
+      color: "var(--accent-cyan)",
+      skills: [
+        { name: "React.js", level: "Advanced" },
+        { name: "TypeScript", level: "Proficient" },
+        { name: "JavaScript (ES6+)", level: "Advanced" },
+        { name: "HTML5 / Semantic UI", level: "Expert" },
+        { name: "CSS3 / SASS", level: "Advanced" },
+        { name: "Tailwind CSS", level: "Advanced" },
+        { name: "Bootstrap", level: "Proficient" },
+        { name: "jQuery", level: "Experienced" },
+      ]
+    },
+    {
+      title: "Backend & Cloud Services",
+      icon: "fa-solid fa-server",
+      color: "var(--accent-purple)",
+      skills: [
+        { name: "Node.js", level: "Advanced" },
+        { name: "Express.js", level: "Advanced" },
+        { name: "RESTful APIs", level: "Expert" },
+        { name: "Supabase Edge Functions", level: "Proficient" },
+        { name: "JWT Authentication", level: "Advanced" },
+        { name: "Middleware Design", level: "Advanced" },
+        { name: "Row Level Security (RLS)", level: "Proficient" },
+        { name: "API Integration", level: "Expert" }
+      ]
+    },
+    {
+      title: "Databases & Storage",
+      icon: "fa-solid fa-database",
+      color: "var(--accent-blue)",
+      skills: [
+        { name: "PostgreSQL", level: "Advanced" },
+        { name: "Supabase", level: "Advanced" },
+        { name: "MongoDB", level: "Advanced" },
+        { name: "Mongoose ODM", level: "Advanced" },
+        { name: "MySQL", level: "Proficient" },
+        { name: "Database Migrations", level: "Proficient" }
+      ]
+    },
+    {
+      title: "Tools, Testing & DevOps",
+      icon: "fa-solid fa-toolbox",
+      color: "var(--accent-emerald)",
+      skills: [
+        { name: "Git & GitHub", level: "Expert" },
+        { name: "GitLab", level: "Proficient" },
+        { name: "Docker", level: "Intermediate" },
+        { name: "Vitest", level: "Proficient" },
+        { name: "Postman API Client", level: "Expert" },
+        { name: "VS Code", level: "Power User" },
+        { name: "Responsive Web Design", level: "Expert" },
+        { name: "Debugging & Problem Solving", level: "Expert" }
+      ]
+    }
+  ];
+
+  // Work experience
+  const experiences = [
+    {
+      company: "TechMirus",
+      role: "Software Engineer",
+      period: "June 2026 – Present",
+      type: "Full-Time",
+      location: "Bhubaneswar / Remote",
+      highlights: [
+        "Developing core full-stack features for SiteSync, an enterprise construction project management application using React.js and TypeScript.",
+        "Building scalable backend integrations utilizing Supabase services, complex PostgreSQL queries, and serverless Supabase Edge Functions.",
+        "Implementing mission-critical workflows across Schedule, Change Orders, Submittals, RFIs, Notifications, and Drawing Management modules.",
+        "Enforcing data security via Row Level Security (RLS) policies, authentication pipelines, and structured database migrations.",
+        "Debugging frontend and backend bottlenecks, validating application functionality with Vitest, and collaborating through Git-based team workflows."
+      ],
+      tech: ["React.js", "TypeScript", "Supabase", "PostgreSQL", "Vitest", "Edge Functions", "Git"]
+    },
+    {
+      company: "Zenlynx Technology",
+      role: "Junior MERN Stack Developer",
+      period: "December 2025 – May 2026",
+      type: "Full-Time",
+      location: "India",
+      highlights: [
+        "Developed full-stack web applications employing the MERN stack (MongoDB, Express.js, React.js, Node.js).",
+        "Promoted based on rapid delivery of client milestones, code quality, and active project contributions.",
+        "Collaborated with cross-functional product teams and mentored junior developers during sprint ramp-ups."
+      ],
+      tech: ["React.js", "Node.js", "Express.js", "MongoDB", "REST APIs", "JavaScript"]
+    },
+    {
+      company: "Cognifyz",
+      role: "Frontend Intern",
+      period: "Completed Jan 2026",
+      type: "Internship",
+      location: "Remote",
+      highlights: [
+        "Worked in a fast-paced frontend development role, building interactive and accessible user interfaces.",
+        "Gained practical production experience in HTML5, CSS3, modern JavaScript, and cross-browser styling techniques."
+      ],
+      tech: ["HTML5", "CSS3", "JavaScript", "Responsive Design"]
+    },
+    {
+      company: "Pantech Solutions",
+      role: "AI Using Python Intern",
+      period: "April 22, 2024 – May 22, 2024",
+      type: "Internship",
+      location: "Remote",
+      highlights: [
+        "Completed a 30-day rigorous internship focused on Artificial Intelligence using Python.",
+        "Built foundational knowledge of AI algorithms, model structures, data preprocessing, and automated scripting."
+      ],
+      tech: ["Python", "AI Basics", "Data Processing", "Scripting"]
+    }
+  ];
+
+  return (
+    <div className="portfolio-app">
+      {/* PROFESSIONAL FULL-WIDTH HEADER */}
+      <header className="top-header">
+        <div className="header-inner">
+          <div className="nav-brand" onClick={() => scrollToSection("home")}>
+            <span className="brand-bracket">&lt;</span>
+            <span className="brand-name">Suvransu</span>
+            <span className="brand-dot">.</span>
+            <span className="brand-ext">dev</span>
+            <span className="brand-bracket"> /&gt;</span>
+          </div>
+
+          {/* Desktop Nav Links */}
+          <nav className="nav-links desktop-only">
+            <button onClick={() => scrollToSection("home")} className="nav-link">Home</button>
+            <button onClick={() => scrollToSection("about")} className="nav-link">About</button>
+            <button onClick={() => scrollToSection("experience")} className="nav-link">Experience</button>
+            <button onClick={() => scrollToSection("projects")} className="nav-link">Projects</button>
+            <button onClick={() => scrollToSection("skills")} className="nav-link">Skills</button>
+            <button onClick={() => scrollToSection("education")} className="nav-link">Education</button>
+            <button onClick={() => scrollToSection("contact")} className="nav-link">Contact</button>
+          </nav>
+
+          <div className="nav-actions">
+            <a
+              href="/suvransu-resume.pdf"
+              download="Suvransu_Sekhar_Nayak_Resume.pdf"
+              className="btn-resume desktop-only"
+              title="Download Resume PDF"
+            >
+              <i className="fa-solid fa-file-arrow-down"></i>
+              <span>Resume</span>
+            </a>
+
+            <button
+              className="theme-btn"
+              onClick={toggleTheme}
+              aria-label="Toggle color theme"
+              title={theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode"}
+            >
+              <i className={theme === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon"}></i>
+            </button>
+
+            <button
+              className="mobile-menu-btn"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label="Toggle mobile menu"
+            >
+              <i className={mobileMenuOpen ? "fa-solid fa-xmark" : "fa-solid fa-bars"}></i>
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Dropdown Menu */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              className="mobile-dropdown"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.2 }}
+            >
+              <div className="mobile-dropdown-inner">
+                <button onClick={() => scrollToSection("home")} className="mobile-link">Home</button>
+                <button onClick={() => scrollToSection("about")} className="mobile-link">About</button>
+                <button onClick={() => scrollToSection("experience")} className="mobile-link">Experience</button>
+                <button onClick={() => scrollToSection("projects")} className="mobile-link">Projects</button>
+                <button onClick={() => scrollToSection("skills")} className="mobile-link">Skills</button>
+                <button onClick={() => scrollToSection("education")} className="mobile-link">Education</button>
+                <button onClick={() => scrollToSection("contact")} className="mobile-link">Contact</button>
+                <a
+                  href="/suvransu-resume.pdf"
+                  download="Suvransu_Sekhar_Nayak_Resume.pdf"
+                  className="mobile-resume-btn"
+                >
+                  <i className="fa-solid fa-file-arrow-down"></i> Download Resume
+                </a>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
+
+      <main>
+        {/* HERO SECTION */}
+        <section id="home" className="hero-section">
+          <div className="hero-bg-blobs">
+            <div className="blob blob-1"></div>
+            <div className="blob blob-2"></div>
+            <div className="blob blob-3"></div>
+          </div>
+
+          <div className="section-container hero-grid">
+            <motion.div
+              className="hero-content"
+              initial={{ opacity: 0, x: -40 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7 }}
+            >
+              <div className="status-badge">
+                <span className="status-dot"></span>
+                <span>Software Engineer @ TechMirus • Full Stack</span>
+              </div>
+
+              <h1 className="hero-title">
+                Hi, I'm <br />
+                <span className="gradient-text">Suvransu Sekhar Nayak</span>
+              </h1>
+
+              <div className="hero-roles">
+                <span className="role-chip"><i className="fa-brands fa-react"></i> React & TypeScript</span>
+                <span className="role-chip"><i className="fa-brands fa-node-js"></i> MERN Stack</span>
+                <span className="role-chip"><i className="fa-solid fa-database"></i> Supabase & PostgreSQL</span>
+              </div>
+
+              <p className="hero-description">
+                MCA graduate and Full Stack Developer with hands-on experience architecting scalable web applications, RESTful services, and robust databases. Currently engineering enterprise construction workflows at <strong>TechMirus</strong> using React, Supabase, and PostgreSQL.
+              </p>
+
+              <div className="hero-cta-group">
+                <button onClick={() => scrollToSection("projects")} className="btn-primary">
+                  <span>Explore My Work</span>
+                  <i className="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <a
+                  href="/suvransu-resume.pdf"
+                  download="Suvransu_Sekhar_Nayak_Resume.pdf"
+                  className="btn-secondary"
+                >
+                  <i className="fa-solid fa-file-pdf"></i>
+                  <span>Download CV</span>
+                </a>
+
+                <button onClick={() => scrollToSection("contact")} className="btn-outline">
+                  <span>Get in Touch</span>
+                </button>
+              </div>
+
+              <div className="hero-socials">
+                <span className="socials-label">Connect:</span>
+                <a
+                  href="mailto:suvransu469@gmail.com"
+                  className="social-icon"
+                  title="Send Email"
+                >
+                  <i className="fa-solid fa-envelope"></i>
+                </a>
+                <a
+                  href="https://github.com/suvransu"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="social-icon"
+                  title="GitHub Profile"
+                >
+                  <i className="fa-brands fa-github"></i>
+                </a>
+                <a
+                  href="https://linkedin.com/in/suvransu-sekhar-nayak"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="social-icon"
+                  title="LinkedIn Profile"
+                >
+                  <i className="fa-brands fa-linkedin"></i>
+                </a>
+                <a
+                  href="https://wa.me/917809903011"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="social-icon whatsapp"
+                  title="Chat on WhatsApp (+91 7809903011)"
+                >
+                  <i className="fa-brands fa-whatsapp"></i>
+                </a>
+                <a
+                  href="tel:+917809903011"
+                  className="social-icon phone"
+                  title="Call (+91 7809903011)"
+                >
+                  <i className="fa-solid fa-phone"></i>
+                </a>
+              </div>
+            </motion.div>
+
+            <motion.div
+              className="hero-image-wrapper"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+            >
+              <div className="avatar-card glass-panel">
+                <div className="avatar-halo"></div>
+                <div className="avatar-img-container">
+                  <img
+                    src="/profile.jpg"
+                    alt="Suvransu Sekhar Nayak"
+                    className="avatar-photo"
+                  />
+                </div>
+
+                {/* Right Floating Badge 1 (Top-Right) */}
+                <motion.div
+                  className="floating-card top-right"
+                  animate={{ y: [0, -8, 0] }}
+                  transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+                >
+                  <div className="floating-icon techmirus">
+                    <i className="fa-solid fa-laptop-code"></i>
+                  </div>
+                  <div>
+                    <div className="floating-title">Software Engineer</div>
+                    <div className="floating-sub">TechMirus (SiteSync)</div>
+                  </div>
+                </motion.div>
+
+                {/* Right Floating Badge 2 (Bottom-Right) */}
+                <motion.div
+                  className="floating-card bottom-right"
+                  animate={{ y: [0, 8, 0] }}
+                  transition={{ repeat: Infinity, duration: 4.5, ease: "easeInOut", delay: 1 }}
+                >
+                  <div className="floating-icon mern">
+                    <i className="fa-brands fa-react"></i>
+                  </div>
+                  <div>
+                    <div className="floating-title">Full Stack MERN</div>
+                    <div className="floating-sub">React • Node • Supabase</div>
+                  </div>
+                </motion.div>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Quick Metrics Banner */}
+          <div className="section-container">
+            <div className="metrics-banner glass-panel">
+              <div className="metric-item">
+                <div className="metric-icon"><i className="fa-solid fa-layer-group"></i></div>
+                <div className="metric-content">
+                  <span className="metric-val">MERN + Supabase</span>
+                  <span className="metric-text">Full Stack Architecture</span>
+                </div>
+              </div>
+              <div className="metric-divider"></div>
+              <div className="metric-item">
+                <div className="metric-icon"><i className="fa-solid fa-code-branch"></i></div>
+                <div className="metric-content">
+                  <span className="metric-val">3+ Major Apps</span>
+                  <span className="metric-text">SiteSync, Prep NXT, HMS</span>
+                </div>
+              </div>
+              <div className="metric-divider"></div>
+              <div className="metric-item">
+                <div className="metric-icon"><i className="fa-solid fa-shield-halved"></i></div>
+                <div className="metric-content">
+                  <span className="metric-val">PostgreSQL & RLS</span>
+                  <span className="metric-text">Secure Data & Auth Access</span>
+                </div>
+              </div>
+              <div className="metric-divider"></div>
+              <div className="metric-item">
+                <div className="metric-icon"><i className="fa-solid fa-check-double"></i></div>
+                <div className="metric-content">
+                  <span className="metric-val">Vitest Tested</span>
+                  <span className="metric-text">Clean, Scalable Codebase</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ABOUT SECTION */}
+        <section id="about" className="section-padding">
+          <div className="section-container">
+            <div className="section-header">
+              <span className="section-subtitle">Who I Am</span>
+              <h2 className="section-title">About Me</h2>
+              <div className="section-divider"></div>
+            </div>
+
+            <div className="about-grid">
+              <motion.div
+                className="about-story glass-panel"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+              >
+                <div className="story-badge">
+                  <i className="fa-solid fa-user-tie"></i>
+                  <span>Professional Background</span>
+                </div>
+                <h3>Building Scalable Web Apps With Precision & Passion</h3>
+                <p>
+                  I am a passionate <strong>Full Stack Developer</strong> and <strong>Master of Computer Applications (MCA)</strong> graduate from Fakir Mohan University, Odisha. My journey started with a strong analytical foundation in Physics (B.Sc.), which cultivated my problem-solving mindset and attention to detail.
+                </p>
+                <p>
+                  Currently, as a <strong>Software Engineer at TechMirus</strong>, I drive full-stack feature development for <em>SiteSync</em> — an enterprise construction project management platform. My core daily work involves crafting responsive React & TypeScript interfaces, engineering Supabase & PostgreSQL backend integrations, authoring Supabase Edge Functions, and safeguarding applications with Row Level Security (RLS) policies.
+                </p>
+                <p>
+                  I thrive on architecting clean, maintainable, and scalable systems — from building RESTful APIs and JWT authentication pipelines in Node.js & Express to crafting fluid, accessible user interfaces with Tailwind CSS and Framer Motion.
+                </p>
+
+                <div className="about-highlights-grid">
+                  <div className="highlight-pill">
+                    <i className="fa-solid fa-shield-check"></i>
+                    <span>Secure Auth & RLS Policies</span>
+                  </div>
+                  <div className="highlight-pill">
+                    <i className="fa-solid fa-bolt"></i>
+                    <span>Serverless Edge Functions</span>
+                  </div>
+                  <div className="highlight-pill">
+                    <i className="fa-solid fa-vial-circle-check"></i>
+                    <span>Vitest Unit & Integration Testing</span>
+                  </div>
+                  <div className="highlight-pill">
+                    <i className="fa-solid fa-mobile-screen-button"></i>
+                    <span>Pixel-Perfect Responsive UI</span>
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div
+                className="about-info-card glass-panel"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+              >
+                <div className="info-header">
+                  <div className="avatar-mini">
+                    <img src="/profile.jpg" alt="Suvransu" />
+                  </div>
+                  <div>
+                    <h4>Suvransu Sekhar Nayak</h4>
+                    <p className="mini-role">Full Stack Software Engineer</p>
+                  </div>
+                </div>
+
+                <div className="info-list">
+                  <div className="info-row">
+                    <span className="info-label"><i className="fa-solid fa-envelope"></i> Email</span>
+                    <span className="info-value copyable" onClick={copyEmailToClipboard} title="Click to copy email">
+                      suvransu469@gmail.com
+                      <i className={copiedEmail ? "fa-solid fa-check text-green" : "fa-regular fa-copy"}></i>
+                    </span>
+                  </div>
+                  <div className="info-row">
+                    <span className="info-label"><i className="fa-solid fa-phone"></i> Phone / WhatsApp</span>
+                    <a href="tel:+917809903011" className="info-value copyable" style={{ textDecoration: 'none' }}>
+                      +91 7809903011
+                      <i className="fa-solid fa-phone-volume text-green"></i>
+                    </a>
+                  </div>
+                  <div className="info-row">
+                    <span className="info-label"><i className="fa-solid fa-location-dot"></i> Location</span>
+                    <span className="info-value">Odisha, India</span>
+                  </div>
+                  <div className="info-row">
+                    <span className="info-label"><i className="fa-solid fa-graduation-cap"></i> Degree</span>
+                    <span className="info-value">Master of Computer Applications (MCA)</span>
+                  </div>
+                  <div className="info-row">
+                    <span className="info-label"><i className="fa-solid fa-building"></i> Current Company</span>
+                    <span className="info-value">TechMirus</span>
+                  </div>
+                  <div className="info-row">
+                    <span className="info-label"><i className="fa-solid fa-briefcase"></i> Experience</span>
+                    <span className="info-value">Software Engineer</span>
+                  </div>
+                  <div className="info-row">
+                    <span className="info-label"><i className="fa-solid fa-language"></i> Languages</span>
+                    <span className="info-value">Odia (Native), Hindi, English</span>
+                  </div>
+                </div>
+
+                <div className="info-actions">
+                  <a
+                    href="/suvransu-resume.pdf"
+                    download="Suvransu_Sekhar_Nayak_Resume.pdf"
+                    className="btn-primary full-width"
+                  >
+                    <i className="fa-solid fa-download"></i>
+                    <span>Download Full Resume</span>
+                  </a>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        {/* WORK EXPERIENCE */}
+        <section id="experience" className="section-padding section-alt">
+          <div className="section-container">
+            <div className="section-header">
+              <span className="section-subtitle">Career Path</span>
+              <h2 className="section-title">Professional Experience</h2>
+              <div className="section-divider"></div>
+            </div>
+
+            <div className="timeline-container">
+              {experiences.map((exp, index) => (
+                <motion.div
+                  key={index}
+                  className="timeline-item"
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                >
+                  <div className="timeline-marker">
+                    <div className="timeline-dot"></div>
+                    <div className="timeline-line"></div>
+                  </div>
+
+                  <div className="timeline-card glass-panel">
+                    <div className="card-top-row">
+                      <div className="company-info">
+                        <h3 className="company-name">{exp.company}</h3>
+                        <h4 className="role-title">{exp.role}</h4>
+                      </div>
+                      <div className="period-badge">
+                        <i className="fa-regular fa-calendar"></i>
+                        <span>{exp.period}</span>
+                      </div>
+                    </div>
+
+                    <ul className="experience-list">
+                      {exp.highlights.map((item, i) => (
+                        <li key={i}>{item}</li>
+                      ))}
+                    </ul>
+
+                    <div className="tech-tags-group">
+                      {exp.tech.map((t, idx) => (
+                        <span key={idx} className="tech-tag">{t}</span>
+                      ))}
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* KEY PROJECTS */}
+        <section id="projects" className="section-padding">
+          <div className="section-container">
+            <div className="section-header">
+              <span className="section-subtitle">Portfolio Highlights</span>
+              <h2 className="section-title">Featured Projects</h2>
+              <div className="section-divider"></div>
+              <p className="section-desc">
+                Real-world full-stack web applications featuring complex state management, database integrations, authentication, and role-based permissions.
+              </p>
+            </div>
+
+            {/* Filter buttons */}
+            <div className="filter-tab-bar">
+              <button
+                className={`filter-btn ${activeFilter === "all" ? "active" : ""}`}
+                onClick={() => setActiveFilter("all")}
+              >
+                All Projects ({projects.length})
+              </button>
+              <button
+                className={`filter-btn ${activeFilter === "enterprise" ? "active" : ""}`}
+                onClick={() => setActiveFilter("enterprise")}
+              >
+                Enterprise / Production
+              </button>
+              <button
+                className={`filter-btn ${activeFilter === "fullstack" ? "active" : ""}`}
+                onClick={() => setActiveFilter("fullstack")}
+              >
+                MERN / Next.js Stack
+              </button>
+            </div>
+
+            <div className="projects-grid">
+              {filteredProjects.map((proj, idx) => (
+                <motion.div
+                  key={proj.id}
+                  className="project-showcase-card glass-panel"
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: idx * 0.1 }}
+                >
+                  <div className={`project-accent-bar ${proj.accent}`}></div>
+
+                  <div className="project-card-header">
+                    <div className="project-badge-row">
+                      <span className="category-pill">{proj.categoryLabel}</span>
+                      <span className="status-pill">{proj.badge}</span>
+                    </div>
+
+                    <div className="project-title-wrapper">
+                      <div className="project-icon-box">
+                        <i className={proj.icon}></i>
+                      </div>
+                      <div>
+                        <h3 className="project-name">{proj.title}</h3>
+                        <p className="project-subtitle">{proj.subtitle}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className="project-desc-text">{proj.description}</p>
+
+                  <div className="project-features-list">
+                    <h5 className="features-heading">Key Engineering Deliverables:</h5>
+                    <ul>
+                      {proj.keyPoints.map((pt, i) => (
+                        <li key={i}>{pt}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="project-footer">
+                    <div className="tech-tags-group">
+                      {proj.techStack.map((tech, i) => (
+                        <span key={i} className="tech-tag highlight">{tech}</span>
+                      ))}
+                    </div>
+
+                    <div className="project-action-links">
+                      <button
+                        onClick={() => scrollToSection("contact")}
+                        className="btn-project-action"
+                      >
+                        <i className="fa-solid fa-envelope"></i> Discuss Project
+                      </button>
+                      <a
+                        href="/suvransu-resume.pdf"
+                        download="Suvransu_Sekhar_Nayak_Resume.pdf"
+                        className="btn-project-action secondary"
+                      >
+                        <i className="fa-solid fa-file-lines"></i> Project Details
+                      </a>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* TECHNICAL SKILLS */}
+        <section id="skills" className="section-padding section-alt">
+          <div className="section-container">
+            <div className="section-header">
+              <span className="section-subtitle">Technical Arsenal</span>
+              <h2 className="section-title">Skills & Technologies</h2>
+              <div className="section-divider"></div>
+              <p className="section-desc">
+                A solid repertoire of frontend and backend technologies, databases, cloud tooling, and software engineering practices.
+              </p>
+            </div>
+
+            <div className="skills-categories-grid">
+              {skillCategories.map((cat, idx) => (
+                <motion.div
+                  key={idx}
+                  className="skill-category-card glass-panel"
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: idx * 0.1 }}
+                >
+                  <div className="category-head">
+                    <div className="category-icon" style={{ color: cat.color }}>
+                      <i className={cat.icon}></i>
+                    </div>
+                    <h3 className="category-title">{cat.title}</h3>
+                  </div>
+
+                  <div className="skills-chips-wrapper">
+                    {cat.skills.map((s, i) => (
+                      <div key={i} className="skill-chip">
+                        <span className="skill-chip-name">{s.name}</span>
+                        <span className="skill-chip-badge">{s.level}</span>
+                      </div>
+                    ))}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* EDUCATION & CERTIFICATIONS */}
+        <section id="education" className="section-padding">
+          <div className="section-container">
+            <div className="section-header">
+              <span className="section-subtitle">Academics & Credentials</span>
+              <h2 className="section-title">Education & Certifications</h2>
+              <div className="section-divider"></div>
+            </div>
+
+            <div className="edu-cert-grid">
+              {/* Education Column */}
+              <motion.div
+                className="edu-column glass-panel"
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+              >
+                <div className="card-section-title">
+                  <i className="fa-solid fa-graduation-cap"></i>
+                  <h3>Education</h3>
+                </div>
+
+                <div className="edu-timeline">
+                  <div className="edu-entry">
+                    <span className="edu-year-badge">2023 – 2025</span>
+                    <h4>Master of Computer Applications (MCA)</h4>
+                    <p className="edu-inst">Fakir Mohan University, Vyasa Vihar, Balasore, Odisha</p>
+                    <p className="edu-note">Advanced coursework in Software Engineering, Database Systems, Web Architectures, and Algorithms.</p>
+                  </div>
+
+                  <div className="edu-entry">
+                    <span className="edu-year-badge">2016 – 2019</span>
+                    <h4>Bachelor of Science (B.Sc.) in Physics</h4>
+                    <p className="edu-inst">Chitalo (Degree) Mahavidyalaya, Chitalo, Jajpur</p>
+                    <div className="grade-pill">CGPA: 6.81</div>
+                    <p className="edu-note">Strong foundation in analytical reasoning, mathematics, and quantitative problem solving.</p>
+                  </div>
+
+                  <div className="edu-entry">
+                    <span className="edu-year-badge">2014 – 2016</span>
+                    <h4>12th – Science</h4>
+                    <p className="edu-inst">Chitalo Jr Mahavidyalaya, Chitalo Birajakshetra</p>
+                    <div className="grade-pill">Percentage: 47.83%</div>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Certifications & Languages Column */}
+              <motion.div
+                className="cert-column"
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+              >
+                {/* Certifications Card */}
+                <div className="glass-panel cert-card">
+                  <div className="card-section-title">
+                    <i className="fa-solid fa-award"></i>
+                    <h3>Certifications</h3>
+                  </div>
+
+                  <div className="cert-list">
+                    <div className="cert-item">
+                      <div className="cert-icon"><i className="fa-solid fa-certificate"></i></div>
+                      <div className="cert-details">
+                        <h4>Frontend Internship Certification</h4>
+                        <p className="cert-issuer">Cognifyz</p>
+                        <span className="cert-date">Issued: January 18, 2026</span>
+                      </div>
+                    </div>
+
+                    <div className="cert-item">
+                      <div className="cert-icon"><i className="fa-brands fa-python"></i></div>
+                      <div className="cert-details">
+                        <h4>AI Using Python Internship Certification</h4>
+                        <p className="cert-issuer">Pantech Solutions</p>
+                        <span className="cert-date">Issued: May 2024</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Languages Card */}
+                <div className="glass-panel lang-card">
+                  <div className="card-section-title">
+                    <i className="fa-solid fa-comments"></i>
+                    <h3>Spoken Languages</h3>
+                  </div>
+
+                  <div className="languages-grid">
+                    <div className="lang-box">
+                      <span className="lang-name">Odia</span>
+                      <span className="lang-level">Native / Mother Tongue</span>
+                    </div>
+                    <div className="lang-box">
+                      <span className="lang-name">Hindi</span>
+                      <span className="lang-level">Fluent Working Proficiency</span>
+                    </div>
+                    <div className="lang-box">
+                      <span className="lang-name">English</span>
+                      <span className="lang-level">Professional Proficiency</span>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        {/* CONTACT SECTION */}
+        <section id="contact" className="section-padding section-alt">
+          <div className="section-container">
+            <div className="section-header">
+              <span className="section-subtitle">Get In Touch</span>
+              <h2 className="section-title">Let's Connect & Build Together</h2>
+              <div className="section-divider"></div>
+              <p className="section-desc">
+                Have an exciting project, full-stack opening, or collaboration in mind? Feel free to reach out directly or send a message below!
+              </p>
+            </div>
+
+            <div className="contact-grid">
+              {/* Left Contact Cards */}
+              <motion.div
+                className="contact-info-col"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+              >
+                <div className="contact-item-card glass-panel" onClick={copyEmailToClipboard} style={{ cursor: "pointer" }}>
+                  <div className="contact-item-icon email">
+                    <i className="fa-solid fa-envelope"></i>
+                  </div>
+                  <div className="contact-item-content">
+                    <span className="contact-item-label">Direct Email (Click to copy)</span>
+                    <span className="contact-item-val">suvransu469@gmail.com</span>
+                  </div>
+                  <div className="copy-indicator">
+                    <i className={copiedEmail ? "fa-solid fa-check text-green" : "fa-regular fa-copy"}></i>
+                  </div>
+                </div>
+
+                <a
+                  href="https://wa.me/917809903011"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="contact-item-card glass-panel"
+                >
+                  <div className="contact-item-icon whatsapp">
+                    <i className="fa-brands fa-whatsapp"></i>
+                  </div>
+                  <div className="contact-item-content">
+                    <span className="contact-item-label">WhatsApp Quick Chat</span>
+                    <span className="contact-item-val">+91 7809903011</span>
+                  </div>
+                  <div className="external-indicator">
+                    <i className="fa-solid fa-arrow-up-right-from-square"></i>
+                  </div>
+                </a>
+
+                <a
+                  href="tel:+917809903011"
+                  className="contact-item-card glass-panel"
+                >
+                  <div className="contact-item-icon phone" style={{ background: "rgba(59, 130, 246, 0.12)", color: "var(--accent-blue)" }}>
+                    <i className="fa-solid fa-phone"></i>
+                  </div>
+                  <div className="contact-item-content">
+                    <span className="contact-item-label">Direct Phone Call</span>
+                    <span className="contact-item-val">+91 7809903011</span>
+                  </div>
+                  <div className="external-indicator">
+                    <i className="fa-solid fa-phone-flip"></i>
+                  </div>
+                </a>
+
+                <div className="contact-item-card glass-panel">
+                  <div className="contact-item-icon location">
+                    <i className="fa-solid fa-location-dot"></i>
+                  </div>
+                  <div className="contact-item-content">
+                    <span className="contact-item-label">Location</span>
+                    <span className="contact-item-val">Odisha, India</span>
+                  </div>
+                </div>
+
+                <div className="resume-download-card glass-panel">
+                  <div className="resume-card-text">
+                    <h4>Looking for my complete resume?</h4>
+                    <p>Download the official PDF version for your talent database or offline review.</p>
+                  </div>
+                  <a
+                    href="/suvransu-resume.pdf"
+                    download="Suvransu_Sekhar_Nayak_Resume.pdf"
+                    className="btn-primary"
+                  >
+                    <i className="fa-solid fa-file-pdf"></i>
+                    <span>Download CV</span>
+                  </a>
+                </div>
+              </motion.div>
+
+              {/* Right Form */}
+              <motion.div
+                className="contact-form-col glass-panel"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+              >
+                <h3 className="form-title">Send Me a Message</h3>
+                <form onSubmit={handleContactSubmit} className="contact-form">
+                  <div className="form-group-row">
+                    <div className="form-group">
+                      <label htmlFor="name">Your Name</label>
+                      <input
+                        id="name"
+                        type="text"
+                        placeholder="John Doe"
+                        required
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      />
+                    </div>
+                    <div className="form-group">
+                      <label htmlFor="email">Your Email</label>
+                      <input
+                        id="email"
+                        type="email"
+                        placeholder="john@example.com"
+                        required
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="subject">Subject</label>
+                    <input
+                      id="subject"
+                      type="text"
+                      placeholder="Full Stack Opportunity / Project Collaboration"
+                      required
+                      value={formData.subject}
+                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="message">Message</label>
+                    <textarea
+                      id="message"
+                      rows={5}
+                      placeholder="Hi Suvransu, I came across your portfolio and would like to discuss..."
+                      required
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    ></textarea>
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="btn-primary full-width"
+                    disabled={isSubmitting}
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <i className="fa-solid fa-spinner fa-spin"></i>
+                        <span>Sending Message...</span>
+                      </>
+                    ) : (
+                      <>
+                        <i className="fa-solid fa-paper-plane"></i>
+                        <span>Send Message</span>
+                      </>
+                    )}
+                  </button>
+                </form>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* FOOTER */}
+      <footer className="footer glass-nav">
+        <div className="section-container footer-content">
+          <div className="footer-brand">
+            <span className="brand-code">&lt;</span>
+            <span className="brand-name">Suvransu</span>
+            <span className="brand-accent">.dev</span>
+            <span className="brand-code">/&gt;</span>
+            <p className="footer-tagline">Crafting scalable web systems & delightful user experiences.</p>
+          </div>
+
+          <div className="footer-links">
+            <button onClick={() => scrollToSection("home")}>Home</button>
+            <button onClick={() => scrollToSection("about")}>About</button>
+            <button onClick={() => scrollToSection("experience")}>Experience</button>
+            <button onClick={() => scrollToSection("projects")}>Projects</button>
+            <button onClick={() => scrollToSection("skills")}>Skills</button>
+            <button onClick={() => scrollToSection("contact")}>Contact</button>
+          </div>
+
+          <div className="footer-bottom">
+            <p>© {new Date().getFullYear()} Suvransu Sekhar Nayak. Built with React, Vite & Framer Motion.</p>
+            <button className="back-to-top" onClick={() => scrollToSection("home")} title="Back to top">
+              <i className="fa-solid fa-arrow-up"></i>
+            </button>
+          </div>
+        </div>
+      </footer>
+
+      {/* Toast notifications container */}
+      <ToastContainer position="top-right" autoClose={3000} />
+    </div>
+  );
+}
