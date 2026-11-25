@@ -99,34 +99,80 @@ export default function App() {
     }
   };
 
-  // Projects data matching the resume
+  // Projects data matching the resume, client freelance & enterprise production work
   const projects = [
     {
       id: "sitesync",
       category: "enterprise",
       categoryLabel: "Enterprise • Full Stack",
-      title: "SiteSync",
+      title: "SiteSync AI (PM Platform)",
       subtitle: "Construction Project Management Platform",
       role: "Full Stack Engineer (TechMirus)",
+      image: "/projects/sitesync.png",
+      liveUrl: "https://sitesyncai.com/products/pm",
       description:
-        "Enterprise platform streamlining construction workflows, RFIs, schedules, and drawing sheets across project lifecycles.",
+        "Enterprise platform streamlining construction operations, drawing sheet management, RFIs, submittals, and schedules across building lifecycles.",
       keyPoints: [
         "Architected core modules for Schedules, Change Orders, Submittals, and Drawings.",
         "Built real-time backend integrations with Supabase, PostgreSQL, and Edge Functions.",
         "Implemented Row Level Security (RLS) policies for multi-tenant data isolation and Vitest suites."
       ],
       techStack: ["React.js", "TypeScript", "Supabase", "PostgreSQL", "Vitest", "Edge Functions", "Tailwind CSS"],
-      badge: "Production App",
+      badge: "Live Production",
       icon: "fa-solid fa-helmet-safety",
       accent: "cyan"
     },
     {
+      id: "zenlynx",
+      category: "enterprise",
+      categoryLabel: "Enterprise • Climate Tech",
+      title: "Zenlynx Technology (ZenX Platform)",
+      subtitle: "Enterprise Climate & Sustainability Platform",
+      role: "Junior MERN Stack Developer (Node.js)",
+      image: "/projects/zenlynx.jpg",
+      liveUrl: "https://zenlynxtechnology.com/",
+      description:
+        "Enterprise-grade climate intelligence platform connecting GHG carbon accounting, ESG reporting, and energy monitoring for organizations.",
+      keyPoints: [
+        "Engineered scalable backend APIs and Node.js microservices for sustainability data streams.",
+        "Developed responsive analytics dashboards for carbon trends and automated framework mapping.",
+        "Secured APIs with JWT tokens, session management, and MongoDB schema validation."
+      ],
+      techStack: ["Node.js", "Express.js", "MongoDB", "React.js", "REST APIs", "JavaScript"],
+      badge: "Live Production",
+      icon: "fa-solid fa-leaf",
+      accent: "emerald"
+    },
+    {
+      id: "nerathix",
+      category: "freelance",
+      categoryLabel: "Freelance • Client Solutions",
+      title: "Nerathix (DocForging & StudyVault)",
+      subtitle: "Client Web Applications & Backend Systems",
+      role: "Full Stack & Backend Developer",
+      image: "/projects/nerathix.png",
+      liveUrl: "https://nerathix.com/",
+      description:
+        "Engineered web applications and robust backend systems for clients, including DocForging automated document engine and StudyVault portal.",
+      keyPoints: [
+        "Architected backend services and document processing workflows for DocForging.",
+        "Built responsive client portals and interactive dashboards for StudyVault.",
+        "Delivered secure REST APIs with Node.js, Express, and MongoDB data layers."
+      ],
+      techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "REST APIs", "Tailwind CSS"],
+      badge: "Client Platform",
+      icon: "fa-solid fa-laptop-code",
+      accent: "purple"
+    },
+    {
       id: "prepnxt",
       category: "fullstack",
-      categoryLabel: "Major Project • MERN Stack",
+      categoryLabel: "Featured • MERN Stack",
       title: "Prep NXT",
       subtitle: "Next-Gen E-Learning & Assessment Platform",
       role: "Lead Full Stack Developer",
+      image: "/projects/prepnxt.svg",
+      liveUrl: null,
       description:
         "Comprehensive academic LMS connecting students, instructors, and admins with custom dashboards and timed quiz evaluations.",
       keyPoints: [
@@ -137,7 +183,7 @@ export default function App() {
       techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "Mongoose", "JWT Auth", "REST APIs"],
       badge: "Featured MERN Project",
       icon: "fa-solid fa-graduation-cap",
-      accent: "purple"
+      accent: "cyan"
     },
     {
       id: "hospital-system",
@@ -146,6 +192,8 @@ export default function App() {
       title: "Hospital Management System",
       subtitle: "Patient Appointments & Clinical Records System",
       role: "Full Stack Developer",
+      image: "/projects/hospital.svg",
+      liveUrl: null,
       description:
         "Modern healthcare web app to streamline clinic operations, patient consultations, doctor schedules, and digital health records.",
       keyPoints: [
@@ -532,8 +580,8 @@ export default function App() {
               <div className="metric-item">
                 <div className="metric-icon"><i className="fa-solid fa-code-branch"></i></div>
                 <div className="metric-content">
-                  <span className="metric-val">3+ Major Apps</span>
-                  <span className="metric-text">SiteSync, Prep NXT, HMS</span>
+                  <span className="metric-val">5+ Production & Major Apps</span>
+                  <span className="metric-text">SiteSync, Zenlynx, Nerathix</span>
                 </div>
               </div>
               <div className="metric-divider"></div>
@@ -752,13 +800,19 @@ export default function App() {
                 className={`filter-btn ${activeFilter === "enterprise" ? "active" : ""}`}
                 onClick={() => setActiveFilter("enterprise")}
               >
-                Enterprise / Production
+                Live Production & Enterprise
+              </button>
+              <button
+                className={`filter-btn ${activeFilter === "freelance" ? "active" : ""}`}
+                onClick={() => setActiveFilter("freelance")}
+              >
+                Freelance / Client
               </button>
               <button
                 className={`filter-btn ${activeFilter === "fullstack" ? "active" : ""}`}
                 onClick={() => setActiveFilter("fullstack")}
               >
-                MERN / Next.js Stack
+                MERN & Healthcare
               </button>
             </div>
 
@@ -774,55 +828,94 @@ export default function App() {
                 >
                   <div className={`project-accent-bar ${proj.accent}`}></div>
 
-                  <div className="project-card-header">
-                    <div className="project-badge-row">
-                      <span className="category-pill">{proj.categoryLabel}</span>
-                      <span className="status-pill">{proj.badge}</span>
-                    </div>
-
-                    <div className="project-title-wrapper">
-                      <div className="project-icon-box">
-                        <i className={proj.icon}></i>
+                  {/* Project Preview Image */}
+                  {proj.image && (
+                    <div className="project-image-wrapper">
+                      <img
+                        src={proj.image}
+                        alt={proj.title}
+                        className="project-preview-img"
+                        loading="lazy"
+                      />
+                      <div className="project-image-badges">
+                        <span className="category-pill">{proj.categoryLabel}</span>
+                        {proj.liveUrl ? (
+                          <a
+                            href={proj.liveUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="live-indicator-badge"
+                            title="Visit Live Application"
+                          >
+                            <span className="live-dot-pulse"></span>
+                            <span>Live Site</span>
+                            <i className="fa-solid fa-arrow-up-right-from-square"></i>
+                          </a>
+                        ) : (
+                          <span className="status-pill">{proj.badge}</span>
+                        )}
                       </div>
-                      <div>
-                        <h3 className="project-name">{proj.title}</h3>
-                        <p className="project-subtitle">{proj.subtitle}</p>
+                    </div>
+                  )}
+
+                  <div className="project-card-body">
+                    <div className="project-card-header">
+                      {!proj.image && (
+                        <div className="project-badge-row">
+                          <span className="category-pill">{proj.categoryLabel}</span>
+                          <span className="status-pill">{proj.badge}</span>
+                        </div>
+                      )}
+
+                      <div className="project-title-wrapper">
+                        <div className="project-icon-box">
+                          <i className={proj.icon}></i>
+                        </div>
+                        <div>
+                          <h3 className="project-name">{proj.title}</h3>
+                          <p className="project-subtitle">{proj.subtitle}</p>
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <p className="project-desc-text">{proj.description}</p>
+                    <p className="project-desc-text">{proj.description}</p>
 
-                  <div className="project-features-list">
-                    <h5 className="features-heading">Key Engineering Deliverables:</h5>
-                    <ul>
-                      {proj.keyPoints.map((pt, i) => (
-                        <li key={i}>{pt}</li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="project-footer">
-                    <div className="tech-tags-group">
-                      {proj.techStack.map((tech, i) => (
-                        <span key={i} className="tech-tag highlight">{tech}</span>
-                      ))}
+                    <div className="project-features-list">
+                      <h5 className="features-heading">Key Engineering Deliverables:</h5>
+                      <ul>
+                        {proj.keyPoints.map((pt, i) => (
+                          <li key={i}>{pt}</li>
+                        ))}
+                      </ul>
                     </div>
 
-                    <div className="project-action-links">
-                      <button
-                        onClick={() => scrollToSection("contact")}
-                        className="btn-project-action"
-                      >
-                        <i className="fa-solid fa-envelope"></i> Discuss Project
-                      </button>
-                      <a
-                        href="/suvransu-resume.pdf"
-                        download="Suvransu_Sekhar_Nayak_Resume.pdf"
-                        className="btn-project-action secondary"
-                      >
-                        <i className="fa-solid fa-file-lines"></i> Project Details
-                      </a>
+                    <div className="project-footer">
+                      <div className="tech-tags-group">
+                        {proj.techStack.map((tech, i) => (
+                          <span key={i} className="tech-tag highlight">{tech}</span>
+                        ))}
+                      </div>
+
+                      <div className="project-action-links">
+                        {proj.liveUrl && (
+                          <a
+                            href={proj.liveUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="btn-project-action live-primary"
+                            title={`Visit ${proj.title} Live`}
+                          >
+                            <i className="fa-solid fa-arrow-up-right-from-square"></i>
+                            <span>Visit Live Site</span>
+                          </a>
+                        )}
+                        <button
+                          onClick={() => scrollToSection("contact")}
+                          className={`btn-project-action ${proj.liveUrl ? "secondary" : ""}`}
+                        >
+                          <i className="fa-solid fa-envelope"></i> Discuss Project
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </motion.div>
