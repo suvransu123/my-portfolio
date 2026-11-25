@@ -12,6 +12,7 @@ export default function App() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -41,18 +42,61 @@ export default function App() {
     setTimeout(() => setCopiedEmail(false), 3000);
   };
 
-  const handleContactSubmit = (e) => {
+  const handleContactSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      toast.success("Thank you, " + formData.name + "! Your message has been sent successfully. Suvransu will connect with you soon.", {
+    setSubmitStatus(null);
+
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/suvransu469@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+          _subject: `New Portfolio Message from ${formData.name}: ${formData.subject}`,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+
+      const data = await response.json();
+      if (response.ok || data.success === "true" || data.success === true) {
+        toast.success(
+          `Thank you, ${formData.name}! Your message has been sent directly to suvransu469@gmail.com.`,
+          {
+            position: "top-center",
+            autoClose: 5000,
+            theme: theme === "dark" ? "dark" : "light",
+          }
+        );
+        setSubmitStatus("success");
+        setFormData({ name: "", email: "", subject: "", message: "" });
+      } else {
+        throw new Error(data.message || "Submission failed");
+      }
+    } catch (err) {
+      console.warn("Direct API submit fallback:", err);
+      const mailtoUrl = `mailto:suvransu469@gmail.com?subject=${encodeURIComponent(
+        formData.subject || `Portfolio Message from ${formData.name}`
+      )}&body=${encodeURIComponent(
+        `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+      )}`;
+      window.open(mailtoUrl, "_blank");
+      toast.info("Opening your mail client to send directly to suvransu469@gmail.com", {
         position: "top-center",
         autoClose: 4000,
         theme: theme === "dark" ? "dark" : "light",
       });
-      setFormData({ name: "", email: "", subject: "", message: "" });
-    }, 700);
+      setSubmitStatus("fallback");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   // Projects data matching the resume
@@ -65,12 +109,11 @@ export default function App() {
       subtitle: "Construction Project Management Platform",
       role: "Full Stack Engineer (TechMirus)",
       description:
-        "An enterprise-scale platform designed to streamline construction operations. Empowers field engineers and project managers to manage workflows seamlessly across complex building lifecycles.",
+        "Enterprise platform streamlining construction workflows, RFIs, schedules, and drawing sheets across project lifecycles.",
       keyPoints: [
-        "Architected modules for Project Schedules, Change Orders, RFIs, Submittals, and Drawing Management.",
-        "Engineered real-time backend integrations using Supabase services, PostgreSQL queries, and Supabase Edge Functions.",
-        "Implemented robust authentication, database migrations, and Row Level Security (RLS) policies for rock-solid multi-tenant data isolation.",
-        "Validated critical application workflows with Vitest test suites, ensuring high reliability."
+        "Architected core modules for Schedules, Change Orders, Submittals, and Drawings.",
+        "Built real-time backend integrations with Supabase, PostgreSQL, and Edge Functions.",
+        "Implemented Row Level Security (RLS) policies for multi-tenant data isolation and Vitest suites."
       ],
       techStack: ["React.js", "TypeScript", "Supabase", "PostgreSQL", "Vitest", "Edge Functions", "Tailwind CSS"],
       badge: "Production App",
@@ -85,12 +128,11 @@ export default function App() {
       subtitle: "Next-Gen E-Learning & Assessment Platform",
       role: "Lead Full Stack Developer",
       description:
-        "A feature-rich academic learning management ecosystem built with the MERN stack. Connects students, instructors, and administrators with specialized dashboards and automated learning tracks.",
+        "Comprehensive academic LMS connecting students, instructors, and admins with custom dashboards and timed quiz evaluations.",
       keyPoints: [
-        "Crafted dedicated role-based portals (RBAC) with tailored permissions for Admin, Instructors, and Students.",
-        "Built dynamic course modules, video lecture progress tracking, and interactive timed quiz evaluations.",
-        "Developed custom RESTful APIs with Node.js & Express, secured with JWT authentication and bcrypt encryption.",
-        "Constructed a reusable, mobile-first UI component library designed for high responsiveness across all screen sizes."
+        "Crafted role-based portals (RBAC) with tailored permissions for Admin, Instructors, and Students.",
+        "Built dynamic course modules, video tracking, and automated timed quiz evaluations.",
+        "Developed custom RESTful APIs with Node.js & Express, secured with JWT authentication."
       ],
       techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "Mongoose", "JWT Auth", "REST APIs"],
       badge: "Featured MERN Project",
@@ -105,12 +147,11 @@ export default function App() {
       subtitle: "Patient Appointments & Clinical Records System",
       role: "Full Stack Developer",
       description:
-        "A modern web application built to streamline clinic operations, patient consultations, doctor schedules, and digital medical record tracking with real-time status updates.",
+        "Modern healthcare web app to streamline clinic operations, patient consultations, doctor schedules, and digital health records.",
       keyPoints: [
-        "Designed and implemented full CRUD workflows for managing patient appointments, diagnostics, and clinical history.",
-        "Integrated fast search, multi-criteria filtering, and status categorization for quick record retrieval by staff.",
-        "Built server-side rendered pages with Next.js and React for optimal performance and rapid page loads.",
-        "Secured sensitive health records with JWT-based session tokens and MongoDB schema validation."
+        "Designed full CRUD workflows for managing appointments, diagnostics, and patient history.",
+        "Integrated fast multi-criteria search, doctor scheduling, and status filters.",
+        "Built server-side rendered pages with Next.js, secured via JWT auth and MongoDB schemas."
       ],
       techStack: ["Next.js", "React.js", "TypeScript", "MongoDB", "Mongoose", "Tailwind CSS", "JWT Auth"],
       badge: "Next.js & MongoDB",
@@ -195,11 +236,10 @@ export default function App() {
       type: "Full-Time",
       location: "Bhubaneswar / Remote",
       highlights: [
-        "Developing core full-stack features for SiteSync, an enterprise construction project management application using React.js and TypeScript.",
-        "Building scalable backend integrations utilizing Supabase services, complex PostgreSQL queries, and serverless Supabase Edge Functions.",
-        "Implementing mission-critical workflows across Schedule, Change Orders, Submittals, RFIs, Notifications, and Drawing Management modules.",
-        "Enforcing data security via Row Level Security (RLS) policies, authentication pipelines, and structured database migrations.",
-        "Debugging frontend and backend bottlenecks, validating application functionality with Vitest, and collaborating through Git-based team workflows."
+        "Developing full-stack features for SiteSync, an enterprise construction PM platform using React.js and TypeScript.",
+        "Architecting backend integrations with Supabase, PostgreSQL queries, and serverless Edge Functions.",
+        "Engineering core modules: Project Schedules, Change Orders, Submittals, RFIs, and Drawing sheets.",
+        "Enforcing data security via Row Level Security (RLS) policies and validating functionality with Vitest."
       ],
       tech: ["React.js", "TypeScript", "Supabase", "PostgreSQL", "Vitest", "Edge Functions", "Git"]
     },
@@ -210,9 +250,9 @@ export default function App() {
       type: "Full-Time",
       location: "India",
       highlights: [
-        "Developed full-stack web applications employing the MERN stack (MongoDB, Express.js, React.js, Node.js).",
-        "Promoted based on rapid delivery of client milestones, code quality, and active project contributions.",
-        "Collaborated with cross-functional product teams and mentored junior developers during sprint ramp-ups."
+        "Developed full-stack web applications using the MERN stack (MongoDB, Express, React, Node.js).",
+        "Delivered client milestones ahead of schedule with reusable REST APIs and component libraries.",
+        "Collaborated in agile sprint cycles and conducted active peer code reviews."
       ],
       tech: ["React.js", "Node.js", "Express.js", "MongoDB", "REST APIs", "JavaScript"]
     },
@@ -223,8 +263,8 @@ export default function App() {
       type: "Internship",
       location: "Remote",
       highlights: [
-        "Worked in a fast-paced frontend development role, building interactive and accessible user interfaces.",
-        "Gained practical production experience in HTML5, CSS3, modern JavaScript, and cross-browser styling techniques."
+        "Built responsive, accessible user interfaces using HTML5, CSS3, and modern JavaScript.",
+        "Enhanced cross-browser compatibility and mobile-first layouts."
       ],
       tech: ["HTML5", "CSS3", "JavaScript", "Responsive Design"]
     },
@@ -235,8 +275,8 @@ export default function App() {
       type: "Internship",
       location: "Remote",
       highlights: [
-        "Completed a 30-day rigorous internship focused on Artificial Intelligence using Python.",
-        "Built foundational knowledge of AI algorithms, model structures, data preprocessing, and automated scripting."
+        "Completed a 30-day intensive internship focused on Artificial Intelligence using Python.",
+        "Built foundational workflows for AI algorithms, model structures, and data preprocessing."
       ],
       tech: ["Python", "AI Basics", "Data Processing", "Scripting"]
     }
@@ -360,7 +400,7 @@ export default function App() {
               </div>
 
               <p className="hero-description">
-                MCA graduate and Full Stack Developer with hands-on experience architecting scalable web applications, RESTful services, and robust databases. Currently engineering enterprise construction workflows at <strong>TechMirus</strong> using React, Supabase, and PostgreSQL.
+                Full Stack Engineer at <strong>TechMirus</strong> building scalable enterprise applications with <strong>React</strong>, <strong>Supabase</strong>, and <strong>PostgreSQL</strong>. MCA graduate passionate about clean architectures and high-impact web software.
               </p>
 
               <div className="hero-cta-group">
@@ -539,13 +579,10 @@ export default function App() {
                 </div>
                 <h3>Building Scalable Web Apps With Precision & Passion</h3>
                 <p>
-                  I am a passionate <strong>Full Stack Developer</strong> and <strong>Master of Computer Applications (MCA)</strong> graduate from Fakir Mohan University, Odisha. My journey started with a strong analytical foundation in Physics (B.Sc.), which cultivated my problem-solving mindset and attention to detail.
+                  Full Stack Developer and <strong>MCA graduate</strong> from Fakir Mohan University, Odisha. My journey blends an analytical Physics foundation with modern software engineering to build high-performance, maintainable web systems.
                 </p>
                 <p>
-                  Currently, as a <strong>Software Engineer at TechMirus</strong>, I drive full-stack feature development for <em>SiteSync</em> — an enterprise construction project management platform. My core daily work involves crafting responsive React & TypeScript interfaces, engineering Supabase & PostgreSQL backend integrations, authoring Supabase Edge Functions, and safeguarding applications with Row Level Security (RLS) policies.
-                </p>
-                <p>
-                  I thrive on architecting clean, maintainable, and scalable systems — from building RESTful APIs and JWT authentication pipelines in Node.js & Express to crafting fluid, accessible user interfaces with Tailwind CSS and Framer Motion.
+                  Currently at <strong>TechMirus</strong>, I architect enterprise workflows for <em>SiteSync</em> — delivering responsive React & TypeScript interfaces, Supabase & PostgreSQL backends, serverless Edge Functions, and Row Level Security (RLS) data protection.
                 </p>
 
                 <div className="about-highlights-grid">
@@ -1118,6 +1155,39 @@ export default function App() {
                       </>
                     )}
                   </button>
+
+                  {submitStatus === "success" && (
+                    <div className="submit-success-banner">
+                      <i className="fa-solid fa-circle-check"></i>
+                      <span>Message delivered directly to suvransu469@gmail.com!</span>
+                    </div>
+                  )}
+
+                  <div className="form-direct-alternatives">
+                    <span className="alt-label">Or connect directly:</span>
+                    <div className="alt-buttons-grid">
+                      <a
+                        href="mailto:suvransu469@gmail.com"
+                        className="alt-contact-btn email"
+                        title="Send via Email Client"
+                      >
+                        <i className="fa-solid fa-envelope"></i>
+                        <span>Email Directly</span>
+                      </a>
+                      <a
+                        href={`https://wa.me/917809903011?text=${encodeURIComponent(
+                          formData.message ? `Hi Suvransu, my name is ${formData.name || 'Visitor'}. ${formData.message}` : "Hi Suvransu, I came across your portfolio and would like to connect!"
+                        )}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="alt-contact-btn whatsapp"
+                        title="Chat on WhatsApp"
+                      >
+                        <i className="fa-brands fa-whatsapp"></i>
+                        <span>WhatsApp Chat</span>
+                      </a>
+                    </div>
+                  </div>
                 </form>
               </motion.div>
             </div>

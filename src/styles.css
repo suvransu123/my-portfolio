@@ -1734,6 +1734,78 @@
   background: rgba(255, 255, 255, 0.07);
 }
 
+/* Submit status banner & direct alternatives */
+.submit-success-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #10b981;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.form-direct-alternatives {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--border-card);
+}
+
+.alt-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.alt-buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.alt-contact-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  border: 1px solid var(--border-card);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.alt-contact-btn.email {
+  color: var(--accent-cyan);
+}
+
+.alt-contact-btn.email:hover {
+  background: rgba(6, 182, 212, 0.12);
+  border-color: var(--accent-cyan);
+  transform: translateY(-2px);
+}
+
+.alt-contact-btn.whatsapp {
+  color: #25d366;
+}
+
+.alt-contact-btn.whatsapp:hover {
+  background: rgba(37, 211, 102, 0.12);
+  border-color: #25d366;
+  transform: translateY(-2px);
+}
+
 /* -------------------- FOOTER -------------------- */
 .footer {
   border-top: 1px solid var(--border-card);
@@ -1945,25 +2017,34 @@
   }
 
   .hero-description {
-    font-size: 0.96rem;
-    line-height: 1.6;
-    margin-bottom: 24px;
+    font-size: 0.94rem;
+    line-height: 1.55;
+    margin-bottom: 20px;
     max-width: 100%;
   }
 
   .hero-cta-group {
-    display: grid;
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 10px;
     width: 100%;
-    max-width: 320px;
-    margin: 0 auto 24px auto;
+    max-width: 360px;
+    margin: 0 auto 20px auto;
   }
 
-  .btn-primary, .btn-secondary, .btn-outline {
-    width: 100%;
-    padding: 12px 18px;
-    font-size: 0.92rem;
+  .btn-primary, .btn-secondary {
+    flex: 1 1 calc(50% - 6px);
+    min-width: 135px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    justify-content: center;
+  }
+
+  .btn-outline {
+    flex: 1 1 100%;
+    padding: 9px 14px;
+    font-size: 0.82rem;
     justify-content: center;
   }
 
@@ -1982,81 +2063,84 @@
   .hero-image-wrapper {
     width: 100%;
     margin-top: 10px;
+    display: flex;
+    justify-content: center;
   }
 
   .avatar-card {
-    width: min(290px, 86vw);
-    height: 340px;
-    padding: 10px;
-    border-radius: 24px;
+    width: 220px;
+    height: 260px;
+    padding: 8px;
+    border-radius: 20px;
+    margin: 0 auto;
   }
 
   .avatar-halo {
-    border-radius: 26px;
+    border-radius: 22px;
     filter: blur(10px);
   }
 
   .avatar-img-container {
-    border-radius: 18px;
+    border-radius: 16px;
   }
 
   .floating-card {
-    padding: 7px 11px;
-    gap: 8px;
-    border-radius: 12px;
+    padding: 6px 10px;
+    gap: 7px;
+    border-radius: 10px;
   }
 
   .floating-icon {
-    width: 28px;
-    height: 28px;
-    font-size: 0.9rem;
-    border-radius: 8px;
+    width: 26px;
+    height: 26px;
+    font-size: 0.82rem;
+    border-radius: 7px;
   }
 
   .floating-title {
-    font-size: 0.76rem;
+    font-size: 0.72rem;
   }
 
   .floating-sub {
-    font-size: 0.66rem;
+    font-size: 0.62rem;
   }
 
   .floating-card.top-right {
-    top: -10px;
-    right: -8px;
+    top: -6px;
+    right: -6px;
   }
 
   .floating-card.bottom-right {
-    bottom: -10px;
-    right: -8px;
+    bottom: -6px;
+    right: -6px;
   }
 
   /* Metrics Banner */
   .metrics-banner {
-    grid-template-columns: 1fr;
-    gap: 14px;
-    padding: 18px 16px;
-    border-radius: 16px;
-    margin-top: 32px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 14px 12px;
+    border-radius: 14px;
+    margin-top: 24px;
   }
 
   .metric-item {
-    gap: 12px;
+    gap: 10px;
   }
 
   .metric-icon {
-    width: 40px;
-    height: 40px;
-    font-size: 1.15rem;
-    border-radius: 10px;
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+    border-radius: 8px;
   }
 
   .metric-val {
-    font-size: 1rem;
+    font-size: 0.86rem;
   }
 
   .metric-text {
-    font-size: 0.76rem;
+    font-size: 0.68rem;
   }
 
   /* About Section */
@@ -2201,54 +2285,68 @@
 
   .projects-grid {
     grid-template-columns: 1fr !important;
-    gap: 18px;
+    gap: 16px;
   }
 
   .project-showcase-card {
-    padding: 20px 16px;
-    border-radius: 16px;
+    padding: 16px 14px;
+    border-radius: 14px;
   }
 
   .project-title-wrapper {
-    gap: 12px;
-    margin-bottom: 12px;
+    gap: 10px;
+    margin-bottom: 10px;
   }
 
   .project-icon-box {
-    width: 42px;
-    height: 42px;
-    font-size: 1.15rem;
-    border-radius: 10px;
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+    border-radius: 8px;
   }
 
   .project-name {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
   }
 
   .project-subtitle {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
   }
 
   .project-desc-text {
-    font-size: 0.9rem;
-    line-height: 1.6;
-    margin-bottom: 14px;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    margin-bottom: 12px;
   }
 
   .project-features-list {
-    padding: 12px;
-    margin-bottom: 16px;
-    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border-radius: 8px;
   }
 
   .features-heading {
-    font-size: 0.75rem;
-    margin-bottom: 8px;
+    font-size: 0.72rem;
+    margin-bottom: 6px;
   }
 
   .project-features-list li {
-    font-size: 0.82rem;
-    line-height: 1.45;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    padding-left: 14px;
+  }
+
+  .project-footer {
+    gap: 12px;
+  }
+
+  .tech-tags-group {
+    gap: 5px;
+  }
+
+  .tech-tag {
+    font-size: 0.7rem;
+    padding: 3px 8px;
   }
 
   .project-action-links {
@@ -2258,54 +2356,54 @@
 
   .btn-project-action {
     width: 100%;
-    padding: 11px;
-    font-size: 0.85rem;
+    padding: 10px;
+    font-size: 0.84rem;
   }
 
   /* Skills Section */
   .skills-categories-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 14px;
   }
 
   .skill-category-card {
-    padding: 20px 16px;
-    border-radius: 16px;
+    padding: 16px 14px;
+    border-radius: 14px;
   }
 
   .category-head {
-    gap: 12px;
-    margin-bottom: 14px;
-    padding-bottom: 10px;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
   }
 
   .category-icon {
-    width: 36px;
-    height: 36px;
-    font-size: 1.05rem;
-    border-radius: 10px;
+    width: 32px;
+    height: 32px;
+    font-size: 0.95rem;
+    border-radius: 8px;
   }
 
   .category-title {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
   }
 
   .skills-chips-wrapper {
     grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
+    gap: 6px;
   }
 
   .skill-chip {
-    padding: 8px 10px;
-    border-radius: 8px;
+    padding: 6px 8px;
+    border-radius: 7px;
   }
 
   .skill-chip-name {
-    font-size: 0.8rem;
+    font-size: 0.76rem;
   }
 
   .skill-chip-badge {
-    font-size: 0.65rem;
+    font-size: 0.62rem;
     padding: 2px 5px;
   }
 
@@ -2448,6 +2546,11 @@
     border-radius: 10px;
   }
 
+  .alt-buttons-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
   /* Footer */
   .footer {
     padding: 36px 0 20px 0;
@@ -2483,12 +2586,12 @@
 
 @media (max-width: 420px) {
   .hero-title {
-    font-size: 1.85rem;
+    font-size: 1.75rem;
   }
 
   .avatar-card {
-    width: 250px;
-    height: 300px;
+    width: 200px;
+    height: 235px;
   }
 
   .floating-card {
@@ -2497,5 +2600,9 @@
 
   .skills-chips-wrapper {
     grid-template-columns: 1fr;
+  }
+
+  .btn-primary, .btn-secondary {
+    flex: 1 1 100%;
   }
 }
