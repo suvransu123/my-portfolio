@@ -391,6 +391,8 @@
   flex-direction: column;
   justify-content: center;
   position: relative;
+  overflow: hidden;
+  width: 100%;
 }
 
 .hero-bg-blobs {
@@ -1854,6 +1856,10 @@
 }
 
 @media (max-width: 768px) {
+  :root {
+    --nav-h: 64px;
+  }
+
   .desktop-only {
     display: none !important;
   }
@@ -1862,44 +1868,634 @@
     display: flex;
   }
 
+  .header-inner {
+    padding: 0 16px;
+    height: 64px;
+  }
+
+  .nav-brand {
+    font-size: 1.18rem;
+  }
+
+  .section-padding {
+    padding: 56px 0;
+  }
+
+  .section-container {
+    padding: 0 16px;
+  }
+
+  .section-header {
+    margin-bottom: 32px;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 6vw, 2.2rem);
+  }
+
+  .section-subtitle {
+    font-size: 0.78rem;
+  }
+
+  .section-desc {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  /* Hero Section */
+  .hero-section {
+    padding-top: calc(var(--nav-h) + 20px);
+    padding-bottom: 36px;
+    min-height: auto;
+  }
+
   .hero-title {
-    font-size: 2.6rem;
+    font-size: clamp(1.85rem, 7vw, 2.4rem);
+    line-height: 1.18;
+    margin-bottom: 14px;
+  }
+
+  .status-badge-wrapper {
+    margin-bottom: 16px;
+  }
+
+  .status-badge {
+    font-size: 0.78rem;
+    padding: 6px 14px;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 100%;
+  }
+
+  .status-badge-tag {
+    font-size: 0.68rem;
+    padding: 2px 7px;
+  }
+
+  .hero-roles {
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .role-chip {
+    font-size: 0.78rem;
+    padding: 5px 10px;
+    gap: 6px;
+  }
+
+  .hero-description {
+    font-size: 0.96rem;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    max-width: 100%;
+  }
+
+  .hero-cta-group {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto 24px auto;
+  }
+
+  .btn-primary, .btn-secondary, .btn-outline {
+    width: 100%;
+    padding: 12px 18px;
+    font-size: 0.92rem;
+    justify-content: center;
+  }
+
+  .hero-socials {
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .social-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 1.05rem;
+  }
+
+  /* Avatar & Badges */
+  .hero-image-wrapper {
+    width: 100%;
+    margin-top: 10px;
   }
 
   .avatar-card {
-    width: 320px;
-    height: 380px;
+    width: min(290px, 86vw);
+    height: 340px;
+    padding: 10px;
+    border-radius: 24px;
+  }
+
+  .avatar-halo {
+    border-radius: 26px;
+    filter: blur(10px);
+  }
+
+  .avatar-img-container {
+    border-radius: 18px;
+  }
+
+  .floating-card {
+    padding: 7px 11px;
+    gap: 8px;
+    border-radius: 12px;
+  }
+
+  .floating-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 0.9rem;
+    border-radius: 8px;
+  }
+
+  .floating-title {
+    font-size: 0.76rem;
+  }
+
+  .floating-sub {
+    font-size: 0.66rem;
   }
 
   .floating-card.top-right {
-    top: -15px;
-    right: -10px;
+    top: -10px;
+    right: -8px;
   }
 
   .floating-card.bottom-right {
-    bottom: -15px;
-    right: -10px;
+    bottom: -10px;
+    right: -8px;
+  }
+
+  /* Metrics Banner */
+  .metrics-banner {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 18px 16px;
+    border-radius: 16px;
+    margin-top: 32px;
+  }
+
+  .metric-item {
+    gap: 12px;
+  }
+
+  .metric-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.15rem;
+    border-radius: 10px;
+  }
+
+  .metric-val {
+    font-size: 1rem;
+  }
+
+  .metric-text {
+    font-size: 0.76rem;
+  }
+
+  /* About Section */
+  .about-story {
+    padding: 24px 18px;
+    border-radius: 16px;
+  }
+
+  .about-story h3 {
+    font-size: 1.35rem;
+    line-height: 1.35;
+    margin-bottom: 14px;
+  }
+
+  .about-story p {
+    font-size: 0.92rem;
+    line-height: 1.65;
+    margin-bottom: 12px;
   }
 
   .about-highlights-grid {
     grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 12px;
   }
 
-  .form-group-row {
-    grid-template-columns: 1fr;
+  .highlight-pill {
+    padding: 10px 12px;
+    font-size: 0.82rem;
+    gap: 8px;
   }
 
-  .metrics-banner {
+  .about-info-card {
+    padding: 24px 18px;
+    border-radius: 16px;
+  }
+
+  .info-header {
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+  }
+
+  .avatar-mini {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+  }
+
+  .info-header h4 {
+    font-size: 1.1rem;
+  }
+
+  .mini-role {
+    font-size: 0.8rem;
+  }
+
+  .info-list {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .info-value {
+    font-size: 0.88rem;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+
+  /* Experience / Timeline */
+  .timeline-item {
+    gap: 12px;
+    padding-bottom: 24px;
+  }
+
+  .timeline-dot {
+    width: 14px;
+    height: 14px;
+    border-width: 3px;
+    margin-top: 16px;
+  }
+
+  .timeline-line {
+    top: 30px;
+    bottom: -24px;
+  }
+
+  .timeline-card {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .card-top-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .company-name {
+    font-size: 1.25rem;
+  }
+
+  .role-title {
+    font-size: 0.95rem;
+  }
+
+  .period-badge {
+    font-size: 0.74rem;
+    padding: 4px 10px;
+  }
+
+  .experience-list {
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .experience-list li {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    padding-left: 16px;
+  }
+
+  .tech-tags-group {
+    gap: 6px;
+  }
+
+  .tech-tag {
+    font-size: 0.72rem;
+    padding: 4px 9px;
+  }
+
+  /* Projects Section */
+  .filter-tab-bar {
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+
+  .filter-btn {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr !important;
+    gap: 18px;
+  }
+
+  .project-showcase-card {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .project-title-wrapper {
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .project-icon-box {
+    width: 42px;
+    height: 42px;
+    font-size: 1.15rem;
+    border-radius: 10px;
+  }
+
+  .project-name {
+    font-size: 1.2rem;
+  }
+
+  .project-subtitle {
+    font-size: 0.82rem;
+  }
+
+  .project-desc-text {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 14px;
+  }
+
+  .project-features-list {
+    padding: 12px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+  }
+
+  .features-heading {
+    font-size: 0.75rem;
+    margin-bottom: 8px;
+  }
+
+  .project-features-list li {
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .project-action-links {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .btn-project-action {
+    width: 100%;
+    padding: 11px;
+    font-size: 0.85rem;
+  }
+
+  /* Skills Section */
+  .skills-categories-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .skill-category-card {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .category-head {
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+  }
+
+  .category-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 1.05rem;
+    border-radius: 10px;
+  }
+
+  .category-title {
+    font-size: 1.1rem;
+  }
+
+  .skills-chips-wrapper {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .skill-chip {
+    padding: 8px 10px;
+    border-radius: 8px;
+  }
+
+  .skill-chip-name {
+    font-size: 0.8rem;
+  }
+
+  .skill-chip-badge {
+    font-size: 0.65rem;
+    padding: 2px 5px;
+  }
+
+  /* Education & Certs */
+  .edu-column {
+    padding: 22px 16px;
+    border-radius: 16px;
+  }
+
+  .card-section-title {
+    font-size: 1.15rem;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+  }
+
+  .edu-timeline {
     gap: 20px;
+  }
+
+  .edu-entry h4 {
+    font-size: 1.05rem;
+  }
+
+  .edu-inst {
+    font-size: 0.85rem;
+  }
+
+  .edu-note {
+    font-size: 0.82rem;
+  }
+
+  .cert-card, .lang-card {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .cert-item {
+    gap: 12px;
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  .cert-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 1.1rem;
+    border-radius: 10px;
+  }
+
+  .cert-details h4 {
+    font-size: 0.88rem;
+  }
+
+  .cert-issuer {
+    font-size: 0.78rem;
   }
 
   .languages-grid {
     grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .lang-box {
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  /* Contact Section */
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .contact-info-col {
+    gap: 12px;
+  }
+
+  .contact-item-card {
+    padding: 14px;
+    gap: 12px;
+    border-radius: 14px;
+  }
+
+  .contact-item-icon {
+    width: 42px;
+    height: 42px;
+    font-size: 1.1rem;
+    border-radius: 10px;
+  }
+
+  .contact-item-label {
+    font-size: 0.72rem;
+  }
+
+  .contact-item-val {
+    font-size: 0.92rem;
+    word-break: break-all;
+  }
+
+  .resume-download-card {
+    padding: 18px 16px;
+    border-radius: 14px;
+  }
+
+  .resume-card-text h4 {
+    font-size: 1.05rem;
+  }
+
+  .resume-card-text p {
+    font-size: 0.82rem;
+  }
+
+  .contact-form-col {
+    padding: 22px 16px;
+    border-radius: 16px;
+  }
+
+  .form-title {
+    font-size: 1.35rem;
+    margin-bottom: 16px;
+  }
+
+  .form-group-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .contact-form {
+    gap: 14px;
+  }
+
+  .form-group label {
+    font-size: 0.8rem;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    font-size: 16px;
+    padding: 11px 13px;
+    border-radius: 10px;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 36px 0 20px 0;
+  }
+
+  .footer-content {
+    gap: 20px;
+  }
+
+  .footer-brand {
+    font-size: 1.25rem;
+  }
+
+  .footer-tagline {
+    font-size: 0.85rem;
+  }
+
+  .footer-links {
+    gap: 12px;
+  }
+
+  .footer-links button {
+    font-size: 0.86rem;
   }
 
   .footer-bottom {
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
+    font-size: 0.8rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-title {
+    font-size: 1.85rem;
+  }
+
+  .avatar-card {
+    width: 250px;
+    height: 300px;
+  }
+
+  .floating-card {
+    display: none;
+  }
+
+  .skills-chips-wrapper {
+    grid-template-columns: 1fr;
   }
 }
