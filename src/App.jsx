@@ -9,8 +9,8 @@ import "./styles.css";
 import sitesyncImg from "./assets/projects/sitesync.png";
 import zenlynxImg from "./assets/projects/zenlynx.jpg";
 import nerathixImg from "./assets/projects/nerathix.png";
-import prepnxtImg from "./assets/projects/prepnxt.svg";
-import hospitalImg from "./assets/projects/hospital.svg";
+import prepnxtImg from "./assets/projects/prepnxt.png";
+import hospitalImg from "./assets/projects/hospital.png";
 
 export default function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "dark");
@@ -55,7 +55,7 @@ export default function App() {
     setSubmitStatus(null);
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/suvransu469@gmail.com", {
+      const response = await fetch("https://formsubmit.co/ajax/86abceb022a2d0191cd754f6a74f552b", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -842,14 +842,14 @@ export default function App() {
                           e.currentTarget.style.display = "none";
                         }}
                       />
-                      <div className="project-image-badges">
-                        <span className="category-pill">{proj.categoryLabel}</span>
+                      {/* Top Right Status / Live Badge - Consistent across all cards */}
+                      <div className="project-top-badge">
                         {proj.liveUrl ? (
                           <a
                             href={proj.liveUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="live-indicator-badge"
+                            className="live-badge-top"
                             title="Visit Live Application"
                           >
                             <span className="live-dot-pulse"></span>
@@ -857,7 +857,7 @@ export default function App() {
                             <i className="fa-solid fa-arrow-up-right-from-square"></i>
                           </a>
                         ) : (
-                          <span className="status-pill">{proj.badge}</span>
+                          <span className="status-badge-top">{proj.badge}</span>
                         )}
                       </div>
                     </div>
@@ -865,12 +865,9 @@ export default function App() {
 
                   <div className="project-card-body">
                     <div className="project-card-header">
-                      {!proj.image && (
-                        <div className="project-badge-row">
-                          <span className="category-pill">{proj.categoryLabel}</span>
-                          <span className="status-pill">{proj.badge}</span>
-                        </div>
-                      )}
+                      <div className="project-category-row">
+                        <span className="category-pill">{proj.categoryLabel}</span>
+                      </div>
 
                       <div className="project-title-wrapper">
                         <div className="project-icon-box">
