@@ -1156,16 +1156,26 @@
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-  gap: 32px;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 22px;
 }
 
 .project-showcase-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 32px;
+  padding: 0 !important;
   overflow: hidden;
+  border-radius: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.project-showcase-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 10px 28px rgba(6, 182, 212, 0.12);
 }
 
 .project-accent-bar {
@@ -1173,7 +1183,8 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 4px;
+  height: 3px;
+  z-index: 2;
 }
 
 .project-accent-bar.cyan {
@@ -1196,7 +1207,7 @@
 .project-image-wrapper {
   position: relative;
   width: 100%;
-  height: 200px;
+  height: 175px;
   overflow: hidden;
   background: #0d1525;
 }
@@ -1215,13 +1226,14 @@
 
 .project-image-badges {
   position: absolute;
-  top: 14px;
-  left: 14px;
-  right: 14px;
+  top: 12px;
+  left: 12px;
+  right: 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   pointer-events: none;
+  z-index: 3;
 }
 
 .project-image-badges * {
@@ -1232,12 +1244,12 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 12px;
+  padding: 4px 10px;
   border-radius: 100px;
   background: rgba(16, 185, 129, 0.92);
   backdrop-filter: blur(8px);
   color: #ffffff;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
   text-decoration: none;
   box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
@@ -1266,7 +1278,7 @@
 }
 
 .project-card-body {
-  padding: 24px;
+  padding: 16px 18px 18px 18px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -1290,11 +1302,11 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .category-pill {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--accent-cyan);
   text-transform: uppercase;
@@ -1302,9 +1314,9 @@
 }
 
 .status-pill {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  padding: 4px 10px;
+  padding: 3px 8px;
   border-radius: 6px;
   background: rgba(16, 185, 129, 0.12);
   color: #10b981;
@@ -1314,71 +1326,72 @@
 .project-title-wrapper {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 16px;
+  gap: 12px;
+  margin-bottom: 10px;
 }
 
 .project-icon-box {
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
   background: rgba(6, 182, 212, 0.12);
   color: var(--accent-cyan);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.4rem;
+  font-size: 1.15rem;
   flex-shrink: 0;
 }
 
 .project-name {
-  font-size: 1.4rem;
+  font-size: 1.18rem;
   font-weight: 800;
   color: var(--text-main);
+  line-height: 1.25;
 }
 
 .project-subtitle {
-  font-size: 0.88rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
 }
 
 .project-desc-text {
-  font-size: 0.98rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
-  line-height: 1.65;
-  margin-bottom: 20px;
+  line-height: 1.5;
+  margin-bottom: 12px;
 }
 
 .project-features-list {
   background: rgba(255, 255, 255, 0.03);
-  border-radius: 14px;
-  padding: 16px;
-  margin-bottom: 24px;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
   border: 1px solid var(--border-card);
 }
 
 .features-heading {
-  font-size: 0.82rem;
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   color: var(--text-dim);
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
 .project-features-list ul {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 5px;
 }
 
 .project-features-list li {
   position: relative;
-  padding-left: 18px;
-  font-size: 0.88rem;
+  padding-left: 16px;
+  font-size: 0.8rem;
   color: var(--text-muted);
-  line-height: 1.5;
+  line-height: 1.38;
 }
 
 .project-features-list li::before {
@@ -1393,12 +1406,12 @@
   margin-top: auto;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 12px;
 }
 
 .project-action-links {
   display: flex;
-  gap: 12px;
+  gap: 8px;
 }
 
 .btn-project-action {
@@ -1406,10 +1419,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  font-size: 0.88rem;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
   background: var(--badge-bg);
@@ -2393,11 +2406,11 @@
   }
 
   .project-image-wrapper {
-    height: 165px;
+    height: 145px;
   }
 
   .project-card-body {
-    padding: 16px 14px;
+    padding: 14px 12px;
   }
 
   .project-title-wrapper {
@@ -2714,6 +2727,6 @@
   }
 
   .project-image-wrapper {
-    height: 150px;
+    height: 135px;
   }
 }

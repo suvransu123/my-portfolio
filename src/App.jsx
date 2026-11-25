@@ -5,6 +5,13 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "./styles.css";
 
+// Direct project image imports for guaranteed Vite bundling
+import sitesyncImg from "./assets/projects/sitesync.png";
+import zenlynxImg from "./assets/projects/zenlynx.jpg";
+import nerathixImg from "./assets/projects/nerathix.png";
+import prepnxtImg from "./assets/projects/prepnxt.svg";
+import hospitalImg from "./assets/projects/hospital.svg";
+
 export default function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "dark");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -108,16 +115,15 @@ export default function App() {
       title: "SiteSync AI (PM Platform)",
       subtitle: "Construction Project Management Platform",
       role: "Full Stack Engineer (TechMirus)",
-      image: "/projects/sitesync.png",
+      image: sitesyncImg,
       liveUrl: "https://sitesyncai.com/products/pm",
       description:
-        "Enterprise platform streamlining construction operations, drawing sheet management, RFIs, submittals, and schedules across building lifecycles.",
+        "Enterprise platform streamlining construction workflows, drawing sheet management, RFIs, and schedules.",
       keyPoints: [
         "Architected core modules for Schedules, Change Orders, Submittals, and Drawings.",
-        "Built real-time backend integrations with Supabase, PostgreSQL, and Edge Functions.",
-        "Implemented Row Level Security (RLS) policies for multi-tenant data isolation and Vitest suites."
+        "Built real-time backend integrations with Supabase, PostgreSQL, and Edge Functions."
       ],
-      techStack: ["React.js", "TypeScript", "Supabase", "PostgreSQL", "Vitest", "Edge Functions", "Tailwind CSS"],
+      techStack: ["React.js", "TypeScript", "Supabase", "PostgreSQL", "Vitest", "Tailwind CSS"],
       badge: "Live Production",
       icon: "fa-solid fa-helmet-safety",
       accent: "cyan"
@@ -126,17 +132,16 @@ export default function App() {
       id: "zenlynx",
       category: "enterprise",
       categoryLabel: "Enterprise • Climate Tech",
-      title: "Zenlynx Technology (ZenX Platform)",
+      title: "Zenlynx Technology (ZenX)",
       subtitle: "Enterprise Climate & Sustainability Platform",
       role: "Junior MERN Stack Developer (Node.js)",
-      image: "/projects/zenlynx.jpg",
+      image: zenlynxImg,
       liveUrl: "https://zenlynxtechnology.com/",
       description:
-        "Enterprise-grade climate intelligence platform connecting GHG carbon accounting, ESG reporting, and energy monitoring for organizations.",
+        "Enterprise climate intelligence platform connecting GHG carbon accounting, ESG reporting, and energy tracking.",
       keyPoints: [
         "Engineered scalable backend APIs and Node.js microservices for sustainability data streams.",
-        "Developed responsive analytics dashboards for carbon trends and automated framework mapping.",
-        "Secured APIs with JWT tokens, session management, and MongoDB schema validation."
+        "Developed responsive analytics dashboards for carbon trends and automated framework mapping."
       ],
       techStack: ["Node.js", "Express.js", "MongoDB", "React.js", "REST APIs", "JavaScript"],
       badge: "Live Production",
@@ -150,14 +155,13 @@ export default function App() {
       title: "Nerathix (DocForging & StudyVault)",
       subtitle: "Client Web Applications & Backend Systems",
       role: "Full Stack & Backend Developer",
-      image: "/projects/nerathix.png",
+      image: nerathixImg,
       liveUrl: "https://nerathix.com/",
       description:
-        "Engineered web applications and robust backend systems for clients, including DocForging automated document engine and StudyVault portal.",
+        "Delivered web applications and backend solutions for clients, including DocForging automated document engine.",
       keyPoints: [
-        "Architected backend services and document processing workflows for DocForging.",
-        "Built responsive client portals and interactive dashboards for StudyVault.",
-        "Delivered secure REST APIs with Node.js, Express, and MongoDB data layers."
+        "Architected backend services and document automation workflows for DocForging.",
+        "Built responsive client portals and interactive dashboards for StudyVault."
       ],
       techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "REST APIs", "Tailwind CSS"],
       badge: "Client Platform",
@@ -171,16 +175,15 @@ export default function App() {
       title: "Prep NXT",
       subtitle: "Next-Gen E-Learning & Assessment Platform",
       role: "Lead Full Stack Developer",
-      image: "/projects/prepnxt.svg",
+      image: prepnxtImg,
       liveUrl: null,
       description:
-        "Comprehensive academic LMS connecting students, instructors, and admins with custom dashboards and timed quiz evaluations.",
+        "Comprehensive academic LMS connecting students and instructors with dashboards and automated timed tests.",
       keyPoints: [
-        "Crafted role-based portals (RBAC) with tailored permissions for Admin, Instructors, and Students.",
-        "Built dynamic course modules, video tracking, and automated timed quiz evaluations.",
-        "Developed custom RESTful APIs with Node.js & Express, secured with JWT authentication."
+        "Crafted role-based portals (RBAC) for Admin, Instructors, and Students with JWT security.",
+        "Built dynamic course modules, video tracking, and automated timed quiz evaluations."
       ],
-      techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "Mongoose", "JWT Auth", "REST APIs"],
+      techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "Mongoose", "JWT Auth"],
       badge: "Featured MERN Project",
       icon: "fa-solid fa-graduation-cap",
       accent: "cyan"
@@ -192,16 +195,15 @@ export default function App() {
       title: "Hospital Management System",
       subtitle: "Patient Appointments & Clinical Records System",
       role: "Full Stack Developer",
-      image: "/projects/hospital.svg",
+      image: hospitalImg,
       liveUrl: null,
       description:
-        "Modern healthcare web app to streamline clinic operations, patient consultations, doctor schedules, and digital health records.",
+        "Healthcare web app to streamline clinic operations, patient consultations, doctor schedules, and digital health records.",
       keyPoints: [
         "Designed full CRUD workflows for managing appointments, diagnostics, and patient history.",
-        "Integrated fast multi-criteria search, doctor scheduling, and status filters.",
-        "Built server-side rendered pages with Next.js, secured via JWT auth and MongoDB schemas."
+        "Integrated fast multi-criteria search, doctor scheduling, and status filters."
       ],
-      techStack: ["Next.js", "React.js", "TypeScript", "MongoDB", "Mongoose", "Tailwind CSS", "JWT Auth"],
+      techStack: ["Next.js", "React.js", "TypeScript", "MongoDB", "Tailwind CSS", "JWT Auth"],
       badge: "Next.js & MongoDB",
       icon: "fa-solid fa-hospital-user",
       accent: "blue"
@@ -833,9 +835,12 @@ export default function App() {
                     <div className="project-image-wrapper">
                       <img
                         src={proj.image}
-                        alt={proj.title}
+                        alt=""
                         className="project-preview-img"
-                        loading="lazy"
+                        loading="eager"
+                        onError={(e) => {
+                          e.currentTarget.style.display = "none";
+                        }}
                       />
                       <div className="project-image-badges">
                         <span className="category-pill">{proj.categoryLabel}</span>
